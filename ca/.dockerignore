@@ -1,10 +1,10 @@
-# Strictly exclude AI prompt files from CA Server Docker builds
+# Strictly exclude AI prompt files from all Docker build contexts and images
 AI_PROMPT.md
 **/AI_PROMPT.md
 *AI_PROMPT*
 *.prompt.md
 
-# Exclude compose files, docs, secrets, and local artifacts
+# Exclude compose files, VCS, docs, and local secrets
 docker-compose.yml
 docker-compose.*.yml
 compose.yml
@@ -19,14 +19,15 @@ README.md
 **/README.md
 LICENSE
 
-# Exclude local runtime data, caches, and prebuilt assets
+# Exclude local runtime data, build artifacts, and dependencies
 data/
 ca-data/
+cli-data/
 .wimotek-data/
 bin/
-web/dist/
-frontend/node_modules/
-frontend/dist/
+dist/
+node_modules/
+**/node_modules/
 *.db
 *.db-shm
 *.db-wal
